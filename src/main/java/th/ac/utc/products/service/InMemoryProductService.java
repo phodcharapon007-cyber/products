@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.Optional;
 import th.ac.utc.products.model.Product;
 
-public class InMemoryProductService implements ProductService {
+public class
+
+InMemoryProductService implements ProductService {
     private final List<Product> products = new ArrayList<>();
     private long nextId = 1;
 
@@ -41,4 +43,13 @@ public class InMemoryProductService implements ProductService {
                 .toList();
 
     }
+
+    @Override
+    public List<Product> search(String keyword, Double maxPrice) {
+        return products.stream()
+                .filter(p -> p.getName().toLowerCase().contains(keyword.toLowerCase()))
+                .filter(p -> maxPrice == null || p.getPrice() <= maxPrice)
+                .toList();
+    }
+
 }

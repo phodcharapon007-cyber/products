@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>หน้าแรก</title>
+</head>
+<body>
+
+<h1 th:text="${shopName}">ชื่อร้าน</h1>
+
+<p>
+    มีสินค้าทั้งหมด
+    <span th:text="${productCount}">0</span>
+    รายการ
+</p>
+
+<a th:href="@{/products}">ดูสินค้าทั้งหมด</a>
+
+</body>
+</html>

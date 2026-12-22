@@ -1,39 +1,40 @@
 package th.ac.utc.products.controller;
+
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import th.ac.utc.products.model.Product;
-import th.ac.utc.products.service.InMemoryProductService;
 import th.ac.utc.products.service.ProductService;
 
 @RestController
+@RequestMapping("/api/products")
+@RequiredArgsConstructor
 public class ProductController {
-    private final ProductService productService = new InMemoryProductService();
 
-    @GetMapping("/")
-    public String home(){
-        return "Hello Product";
-    }
+    private final ProductService productService;
 
-    @GetMapping("/about")
-    public String about(){
-        return "This is about page";
-    }
-
-    @GetMapping("/products")
+    @GetMapping
     public List<Product> list() {
         return productService.findAll();
     }
-    @GetMapping("/product")
-    public Product one(@RequestParam Long id) {
+
+    @GetMapping("/{id}")
+    public Product one(@PathVariable Long id) {
         return productService.findById(id).orElse(null);
     }
-    @GetMapping("/products/search")
-    public List<Product> search(@RequestParam String keyword) {
-        return productService.findByName(keyword);
+
+    @GetMapping("/add")
+    public Product add(
+            @RequestParam String name,
+            @RequestParam double price,
+            @RequestParam int stock) {
+
+        return productService.save(
+                new Product(null, name, price, stock)
+        );
     }
-
-
-
 }

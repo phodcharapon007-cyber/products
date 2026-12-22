@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ไม่พบสินค้า</title>
+</head>
+<body>
+
+<h1>ไม่พบสินค้า</h1>
+
+<p>
+    ไม่มีสินค้ารหัส
+    <span th:text="${id}">0</span>
+    ในระบบ
+</p>
+
+<a th:href="@{/products}">กลับไปหน้ารายการ</a>
+
+</body>
+</html>

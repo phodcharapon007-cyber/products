@@ -9,4 +9,5 @@ public interface ProductService {
     Optional<Product> findById(Long id);
     Product save(Product product);
     List<Product> findByName(String keyword);
+    List<Product> search(String keyword, Double maxPrice);
 }
