@@ -1,21 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="th" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>ไม่พบสินค้า</title>
-</head>
+<head th:replace="~{fragments/layout :: head('ไม่พบสินค้า')}"></head>
 <body>
-
-<h1>ไม่พบสินค้า</h1>
-
-<p>
-    ไม่มีสินค้ารหัส
-    <span th:text="${id}">0</span>
-    ในระบบ
-</p>
-
-<a th:href="@{/products}">กลับไปหน้ารายการ</a>
-
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">ไม่พบสินค้า</h4>
+        <p class="mb-0">
+            ไม่มีสินค้ารหัส
+            <strong th:text="${id}">0</strong>
+            ในระบบ
+        </p>
+    </div>
+    <a class="btn btn-outline-primary" th:href="@{/products}">กลับไปหน้ารายการ</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
-</html>

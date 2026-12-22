@@ -13,4 +13,10 @@ public class Product {
     private double price;
     private int stock;
     public double getTotalValue() { return price * stock; }
+    public String getStockStatus() {
+        if (stock == 0) return "OUT";
+        if (stock < 15) return "LOW";
+        return "OK";
+    }
+
 }

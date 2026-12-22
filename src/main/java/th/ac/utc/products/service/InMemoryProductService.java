@@ -1,13 +1,17 @@
+
 package th.ac.utc.products.service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
 import th.ac.utc.products.model.Product;
 
-public class
+@Service
+public class InMemoryProductService implements ProductService {
 
-InMemoryProductService implements ProductService {
     private final List<Product> products = new ArrayList<>();
     private long nextId = 1;
 
@@ -41,15 +45,15 @@ InMemoryProductService implements ProductService {
         return products.stream()
                 .filter(p -> p.getName().contains(keyword))
                 .toList();
-
     }
 
     @Override
     public List<Product> search(String keyword, Double maxPrice) {
         return products.stream()
-                .filter(p -> p.getName().toLowerCase().contains(keyword.toLowerCase()))
-                .filter(p -> maxPrice == null || p.getPrice() <= maxPrice)
+                .filter(p -> p.getName().toLowerCase()
+                        .contains(keyword.toLowerCase()))
+                .filter(p -> maxPrice == null
+                        || p.getPrice() <= maxPrice)
                 .toList();
     }
-
 }

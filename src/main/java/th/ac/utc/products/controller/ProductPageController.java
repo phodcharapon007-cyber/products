@@ -1,4 +1,3 @@
-
 package th.ac.utc.products.controller;
 
 import java.util.Optional;
@@ -79,6 +78,8 @@ public class ProductPageController {
         model.addAttribute("title", "ผลการค้นหา: " + keyword);
         model.addAttribute("products",
                 productService.search(keyword, maxPrice));
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("maxPrice", maxPrice);
 
         return "products";
     }
