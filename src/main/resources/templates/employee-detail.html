@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('รายละเอียดพนักงาน')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="card" th:object="${employee}">
+        <div class="card-body">
+            <h2 class="card-title" th:text="*{name}">ชื่อพนักงาน</h2>
+            <p class="text-muted mb-3" th:text="*{position}">ตำแหน่ง</p>
+            <table class="table w-auto">
+                <tr>
+                    <th>รหัสพนักงาน</th>
+                    <td th:text="*{id}">1</td>
+                </tr>
+                <tr>
+                    <th>ตำแหน่ง</th>
+                    <td th:text="*{position}">ตำแหน่ง</td>
+                </tr>
+                <tr>
+                    <th>เงินเดือน</th>
+                    <td th:text="*{#numbers.formatDecimal(salary, 1, 'COMMA', 2, 'POINT')} + ' บาท'">0.00 บาท</td>
+                </tr>
+            </table>
+            <a class="btn btn-outline-primary" th:href="@{/employee}">กลับไปหน้ารายชื่อ</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
